@@ -1,6 +1,14 @@
 {
+  "name": "api-gateway-auth-kit",
+  "version": "1.0.0",
+  "scripts": {
+    "start:all": "concurrently \"cd auth-service && npm run start:dev\" \"cd user-service && npm run start:dev\" \"cd api-gateway && npm run start:dev\"",
+    "start:auth": "cd auth-service && npm run start:dev",
+    "start:user": "cd user-service && npm run start:dev",
+    "start:gateway": "cd api-gateway && npm run start:dev",
+    "install:all": "cd auth-service && npm install && cd ../user-service && npm install && cd ../api-gateway && npm install"
+  },
   "dependencies": {
-    "@nestjs/swagger": "^11.4.4",
-    "swagger-ui-express": "^5.0.1"
+    "concurrently": "^10.0.3"
   }
 }
