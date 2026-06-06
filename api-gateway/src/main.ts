@@ -7,12 +7,8 @@ import helmet from 'helmet';
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
   const logger = new Logger('APIGateway');
-
-  // Security
-  app.use(helmet());
+  app.use(helmet({ contentSecurityPolicy: false }));
   app.enableCors();
-
-  // Validation
   app.useGlobalPipes(
     new ValidationPipe({
       whitelist: true,
@@ -20,8 +16,6 @@ async function bootstrap() {
       transform: true,
     }),
   );
-
-  // Swagger
   const config = new DocumentBuilder()
     .setTitle('API Gateway')
     .setDescription('Central API Gateway for all microservices')
@@ -30,7 +24,6 @@ async function bootstrap() {
     .build();
   const document = SwaggerModule.createDocument(app, config);
   SwaggerModule.setup('api/docs', app, document);
-
   await app.listen(process.env.PORT || 3000);
   logger.log('API Gateway running on port 3000');
   logger.log('Swagger docs at http://localhost:3000/api/docs');

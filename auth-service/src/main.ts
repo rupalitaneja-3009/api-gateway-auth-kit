@@ -6,11 +6,8 @@ import helmet from 'helmet';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
-
-  // Security Headers
-  app.use(helmet());
-
-  // Validation
+  app.use(helmet({ contentSecurityPolicy: false }));
+  app.enableCors();
   app.useGlobalPipes(
     new ValidationPipe({
       whitelist: true,
@@ -18,11 +15,6 @@ async function bootstrap() {
       transform: true,
     }),
   );
-
-  // CORS
-  app.enableCors();
-
-  // Swagger
   const config = new DocumentBuilder()
     .setTitle('Auth Service API')
     .setDescription('Authentication and Authorization API')
@@ -31,9 +23,8 @@ async function bootstrap() {
     .build();
   const document = SwaggerModule.createDocument(app, config);
   SwaggerModule.setup('api/docs', app, document);
-
   await app.listen(process.env.PORT || 3001);
-  console.log(`Auth Service running on port 3001`);
-  console.log(`Swagger docs at http://localhost:3001/api/docs`);
+  console.log('Auth Service running on port 3001');
+  console.log('Swagger docs at http://localhost:3001/api/docs');
 }
 bootstrap();
